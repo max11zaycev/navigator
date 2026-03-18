@@ -1,0 +1,922 @@
+/* styles.css */
+
+:root {
+  --bg: #0b0c0d;
+  --card: #151617;
+  --light: #e6e6e7;
+  --muted: #9aa0a6;
+  --fuchsia: #E00078;
+  --glass: rgba(255,255,255,0.02);
+  --accent-weak: rgba(224,0,120,0.08);
+}
+
+/* ====== ШАПКА (banner) ====== */
+.header[role="banner"] {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.header .logo img {
+  height: 56px;
+  display: block;
+}
+
+.header .brand {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--light);
+}
+
+.header .subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ====== АНКЕТА ====== */
+.survey-panel {
+  width: 33%;
+  background: #151617;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  font-size: 13px;
+  height: 350px;
+}
+
+.survey-tabs {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px 0;
+  color: #ccc;
+  background: none;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+  background: rgba(224,0,120,0.1);
+  color: #fff;
+}
+
+.tab-btn.active {
+  background: #E00078;
+  color: #fff;
+}
+
+.survey-content {
+  padding: 14px;
+}
+
+.survey-content label {
+  display: block;
+  margin-bottom: 10px;
+  color: #ddd;
+  font-size: 13px;
+}
+
+.survey-content input,
+.survey-content textarea {
+  width: 97%;
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #0b0c0d;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #e6e6e7;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.survey-content input:focus,
+.survey-content textarea:focus {
+  border-color: #E00078;
+  outline: none;
+  background: rgba(224,0,120,0.08);
+}
+
+/* ====== Выпадающие списки анкеты ====== */
+.survey-content select {
+  width: 96%;
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #0b0c0d;                /* 🔹 тёмный фон по умолчанию */
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #e6e6e7;
+  font-size: 13px;
+  box-sizing: border-box;
+  cursor: pointer;
+  appearance: none;                   /* убираем стандартное оформление */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+/* подсветка при фокусе */
+.survey-content select:focus {
+  border-color: #E00078;
+  outline: none;
+  background: rgba(224,0,120,0.08);
+}
+
+/* ====== Оформление раскрывающегося списка ====== */
+.survey-content select option {
+  background-color: #151617;          /* 🔹 фон выпадающего меню */
+  color: #e6e6e7;                     /* светлый текст */
+}
+
+/* при наведении на вариант (некоторые браузеры поддерживают) */
+.survey-content select option:hover {
+  background-color: #E00078;          /* розовый акцент */
+  color: #fff;
+}
+
+/* Переключение вкладок */
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: #1a1b1c;           /* немного светлее фон */
+  color: #e6e6e7;
+  margin: 0;
+  padding: 40px;
+}
+h2 {
+  margin-bottom: 30px;
+}
+
+/* ====== КНОПКИ АНКЕТЫ (режим недропользователя) ====== */
+.survey-actions {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.survey-actions .btn {
+  flex: 1;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn.build-roadmap {
+  background: #E00078;
+  color: #fff;
+}
+
+.btn.build-roadmap:hover {
+  background: #ff1493;
+}
+
+.btn.discuss-gip {
+  background: rgba(255,255,255,0.08);
+  color: #e6e6e7;
+}
+
+.btn.discuss-gip:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+/* ====== Контейнер анкеты + FAQ ====== */
+.info-section {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 30px;
+}
+
+/* ====== FAQ ====== */
+.faq-panel {
+  width: 67%;
+  background: #151617;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 16px 20px;
+  color: #e6e6e7;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  height: 350px;              /* 🔹 фиксированная высота FAQ-блока */
+  box-sizing: border-box;
+}
+
+.faq-panel h3 {
+  margin-top: 0;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+#faqSearch {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: #0b0c0d;
+  color: #e6e6e7;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+/* === Ограничиваем высоту FAQ и включаем прокрутку === */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 220px;         /* фиксированная высота списка */
+  overflow-y: auto;          /* вертикальная прокрутка при переполнении */
+  padding-right: 8px;        /* чтобы не налазил контент на полосу */
+  scrollbar-width: thin;     /* тонкий скролл для Firefox */
+  scrollbar-color: #E00078 #0b0c0d; /* стиль скролла */
+}
+
+/* стилизация полосы прокрутки для Chrome */
+.faq-list::-webkit-scrollbar {
+  width: 6px;
+}
+.faq-list::-webkit-scrollbar-thumb {
+  background-color: #E00078;
+  border-radius: 4px;
+}
+.faq-list::-webkit-scrollbar-track {
+  background: #0b0c0d;
+}
+
+.faq-item {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 6px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.faq-item:hover {
+  background: rgba(224,0,120,0.08);
+}
+
+.faq-question {
+  font-weight: 600;
+  color: #fff;
+}
+
+.faq-answer {
+  margin-top: 6px;
+  color: #ccc;
+  font-size: 13px;
+  line-height: 1.4;
+  display: none;
+}
+
+.faq-item.open .faq-answer {
+  display: block;
+}
+
+/* ====== Кнопка "Добавить вопрос" ====== */
+.add-faq-btn {
+  margin-top: 14px;
+  padding: 8px 16px;
+  background: rgba(224,0,120,0.15);
+  border: 1px solid rgba(224,0,120,0.4);
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-faq-btn:hover {
+  background: #E00078;
+}
+
+/* ====== Модальное окно добавления вопроса ====== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #151617;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 20px;
+  width: 400px;
+  color: #e6e6e7;
+}
+
+.modal-content h4 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.modal-content label {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.modal-content input,
+.modal-content textarea {
+  width: 100%;
+  margin-top: 5px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #0b0c0d;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #e6e6e7;
+  font-size: 13px;
+}
+
+.modal-content .btn-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.modal-content button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.modal-content .save-btn {
+  background: #E00078;
+  color: #fff;
+}
+
+.modal-content .cancel-btn {
+  background: #333;
+  color: #ccc;
+}
+
+/* ====== ЭТАП ====== */
+.accordion-stage {
+  background: #151617;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.accordion-stage.completed {
+  box-shadow: 0 0 12px 3px rgba(0,200,83,0.35);
+  border-color: rgba(0,200,83,0.4);
+}
+
+/* ====== Заголовок ====== */
+.accordion-header {
+  padding: 14px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+}
+.accordion-header:hover { background: rgba(224,0,120,0.08); }
+
+.accordion-header .left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.accordion-header .stage-title {
+  transition: color 0.3s ease, opacity 0.3s ease, text-decoration 0.3s ease;
+}
+.accordion-stage.completed .stage-title {
+  text-decoration: line-through;
+  opacity: 0.6;
+  color: #9be7a7;
+}
+.accordion-header .stage-status {
+  display: none;
+  background: rgba(0,200,83,0.15);
+  color: #00C853;
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.accordion-stage.completed .stage-status { display: inline-block; }
+.icon { transition: transform 0.3s ease; }
+.accordion-stage.open .icon { transform: rotate(90deg); }
+
+/* ====== Контент ====== */
+.accordion-content {
+  display: none;
+  background: #111213;
+  padding: 10px 18px 16px 18px;
+}
+
+/* ====== Подэтапы и Гант ====== */
+.substeps-wrapper {
+  display: grid;
+  grid-template-columns: 800px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.substeps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+// === Drag & Drop перестановка подэтапов ===
+.substep[draggable="true"] {
+  cursor: grab;
+}
+
+.substep[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+/* === Drag & Drop визуальные эффекты === */
+.substep {
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.substep.dragging {
+  opacity: 0.4;
+  transform: scale(0.98);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.substep.drop-target {
+  border: 1px dashed rgba(224, 0, 120, 0.6);
+  background: rgba(224, 0, 120, 0.05);
+  transition: background 0.2s ease, border 0.2s ease;
+}
+
+/* Подэтап */
+.substep {
+  display: grid;
+  grid-template-columns: 1fr 150px 40px 40px;
+  gap: 14px;
+  align-items: center;
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255,255,255,0.05);
+  font-size: 14px;
+  transition: background 0.2s ease, opacity 0.3s ease;
+}
+.substep:hover { background: rgba(224,0,120,0.12); }
+
+.duration-field {
+  margin-right: 5px;
+}
+
+.offset-field {
+  margin-left: 5px;
+}
+
+.offset-field input {
+  width: 30px;
+  background: #0b0c0d;
+  color: #e6e6e7;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  font-size: 13px;
+  padding: 5px;
+  text-align: center;
+}
+
+/* Поле срока */
+.duration-field {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.duration-field input {
+  width: 30px;
+  background: #0b0c0d;
+  color: #e6e6e7;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 4px 6px;
+  text-align: right;
+  font-size: 13px;
+}
+.duration-field input:focus {
+  outline: none;
+  border-color: #E00078;
+  background: rgba(224,0,120,0.08);
+}
+
+/* Чекбокс */
+.checkbox-done {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 13px;
+  color: #9aa0a6;
+  padding-left: 4px; 
+}
+.checkbox-done input[type="checkbox"] {
+  accent-color: #00C853;
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+.substep.done {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+/* ====== Гант ====== */
+.gantt-wrapper {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 40px;
+  margin-bottom: -24px;
+  position: relative;
+}
+.gantt-track {
+  position: relative;
+  background: rgba(255,255,255,0.08);
+  border-radius: 6px;
+  margin: 0 0 6px 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.gantt-track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(255,255,255,0.05) 0,
+    rgba(255,255,255,0.05) 1px,
+    transparent 1px,
+    transparent 60px
+  );
+  background-size: 60px 100%;
+  pointer-events: none;
+}
+.gantt-bar {
+  height: 14px;
+  background: #E00078;
+  border-radius: 4px;
+  transition: all 0.4s ease;
+}
+
+/* Нижняя строка */
+.bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 10px;
+}
+.total-wrapper {
+  font-weight: 700;
+  color: #E00078;
+  font-size: 16px;
+}
+.reset-btn {
+  background: transparent;
+  color: #9aa0a6;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+.reset-btn:hover {
+  color: white;
+  border-color: rgba(224,0,120,0.5);
+  background: rgba(224,0,120,0.1);
+}
+
+/* Счётчик */
+.completed-counter {
+  text-align: center;
+  color: #00C853;
+  margin-top: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  background: rgba(0,200,83,0.08);
+  border-radius: 6px;
+  padding: 6px 0;
+}
+.completed-counter.completed {
+  background: rgba(0,200,83,0.15);
+  font-size: 15px;
+  color: #00E676;
+}
+
+.substep-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Кнопка удаления подэтапа */
+.delete-substep {
+  cursor: pointer;
+  color: #E00078;
+  font-size: 16px;
+  transition: color 0.2s ease;
+}
+
+.delete-substep:hover {
+  color: #ff4c4c;
+}
+
+/* Кнопка добавления подэтапа */
+.add-substep-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e6e6e7;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.2s ease;
+}
+
+.add-substep-btn:hover {
+  background: rgba(224, 0, 120, 0.1);
+  border-color: rgba(224, 0, 120, 0.5);
+  color: white;
+}
+
+/* Форма добавления подэтапа */
+.add-substep-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.add-substep-form input {
+  background: #0b0c0d;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #e6e6e7;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  width: 220px;
+}
+
+.add-substep-form input::placeholder {
+  color: #777;
+}
+
+.add-substep-form button.confirm-add-substep {
+  background: #00C853;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.add-substep-form button.confirm-add-substep:hover {
+  background: #00e676;
+}
+
+.accordion-content {
+  display: none;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.accordion-stage.open .accordion-content {
+  display: block !important;
+}
+
+.substep {
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.substep.dragging {
+  opacity: 0.5;
+  transform: scale(0.98);
+  background: rgba(255,255,255,0.05);
+}
+
+.substep.placeholder {
+  border: 1px dashed rgba(224, 0, 120, 0.5);
+  background: rgba(224, 0, 120, 0.05);
+  border-radius: 6px;
+  margin: 3px 0;
+  transition: all 0.2s ease;
+}
+
+/* Подписи месяцев над Гантом */
+.gantt-months {
+  position: relative;
+  height: 26px;
+  color: #9aa0a6;
+  font-size: 11px;
+  font-weight: 500;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.month-label {
+  position: absolute;
+  transform: translateX(-50%);
+  text-align: center;
+  width: 60px;
+  white-space: nowrap;
+}
+
+/* Заголовки над сроком и смещением */
+.substeps-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: #aaa;
+  padding-left: 36px; /* чтобы совпало с чекбоксами */
+}
+
+.header-label {
+  text-align: center;
+  font-weight: 500;
+}
+
+.header-title {
+  flex: 1;
+}
+
+.header-duration {
+  width: 115px; /* точное совпадение с input */
+}
+
+.header-offset {
+  width: 65px;
+}
+
+/* оформление кнопок под гантом */
+.gantt-export-panel {
+  display: flex;
+  justify-content: flex-start; /* ⬅ переносим всё влево */
+  align-items: center;
+  gap: 20px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  position: sticky;           /* фиксируем под контентом */
+  left: 0;
+  bottom: 0;
+  background: #111213;        /* чтобы совпадало с фоном */
+  z-index: 2;
+}
+
+.gantt-export-panel label {
+  font-size: 13px;
+  color: #ccc;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gantt-export-panel input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #E00078;
+}
+
+.download-pdf {
+  background: #E00078;
+  border: none;
+  color: white;
+  padding: 6px 14px;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.download-pdf:hover {
+  background: #ff3b9d;
+}
+
+/* === МОДАЛЬНОЕ ОКНО "Обсудить проект с ГИПом" === */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #151617;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 24px;
+  width: 420px;
+  color: #e6e6e7;
+  font-size: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.modal-content label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.modal-content input,
+.modal-content textarea {
+  width: 100%;
+  margin-top: 5px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #0b0c0d;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #e6e6e7;
+  font-size: 13px;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.modal-content textarea {
+  min-height: 80px;
+}
+
+.modal-content .btn-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.modal-content button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.modal-content .save-btn {
+  background: #E00078;
+  color: #fff;
+}
+
+.modal-content .save-btn:hover {
+  background: #ff1493;
+}
+
+.modal-content .cancel-btn {
+  background: rgba(255,255,255,0.08);
+  color: #ccc;
+}
+
+.modal-content .cancel-btn:hover {
+  background: rgba(255,255,255,0.15);
+}
