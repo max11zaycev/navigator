@@ -13,8 +13,7 @@
   --text-primary: #1D2129;
   --text-secondary: #5A6570;
   --text-tertiary: #8A95A1;
-  --success: #34C759;
-  --success-weak: rgba(52, 199, 89, 0.15);
+  /* ✅ Зелёные переменные удалены, их роль теперь выполняют --fuchsia и --accent-weak */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.1);
@@ -352,8 +351,8 @@ h2 { margin-bottom: 30px; color: var(--text-primary); font-weight: 600; }
 }
 .accordion-stage.completed {
   box-shadow: var(--shadow-md);
-  border-color: rgba(52, 199, 89, 0.4);
-  background: rgba(52, 199, 89, 0.04);
+  border-color: rgba(224, 0, 120, 0.4); /* ✅ заменён зелёный на фуксию */
+  background: rgba(224, 0, 120, 0.04);  /* ✅ заменён зелёный на фуксию */
 }
 .accordion-header {
   padding: 16px 20px;
@@ -374,12 +373,12 @@ h2 { margin-bottom: 30px; color: var(--text-primary); font-weight: 600; }
 .accordion-stage.completed .stage-title {
   text-decoration: line-through;
   opacity: 0.7;
-  color: var(--success);
+  color: var(--fuchsia); /* ✅ заменён зелёный на фуксию */
 }
 .accordion-header .stage-status {
   display: none;
-  background: var(--success-weak);
-  color: var(--success);
+  background: var(--accent-weak); /* ✅ заменён зелёный на фуксию */
+  color: var(--fuchsia);         /* ✅ заменён зелёный на фуксию */
   font-size: 12px;
   padding: 4px 10px;
   border-radius: 20px;
@@ -441,7 +440,7 @@ h2 { margin-bottom: 30px; color: var(--text-primary); font-weight: 600; }
 .substep:hover { background: #fff; box-shadow: var(--shadow-sm); border-color: rgba(0,0,0,0.08); }
 .substep.dragging { opacity: 0.5; transform: scale(0.98); background: var(--accent-weak); }
 .substep.drop-target, .substep.placeholder { border: 2px dashed var(--fuchsia); background: var(--accent-weak); }
-.substep.done { opacity: 0.6; text-decoration: line-through; background: rgba(52,199,89,0.04); }
+.substep.done { opacity: 0.6; text-decoration: line-through; background: rgba(224, 0, 120, 0.04); } /* ✅ заменён зелёный на фуксию */
 
 .substep-title-wrapper { display: flex; align-items: center; gap: 8px; }
 .delete-substep {
@@ -497,11 +496,11 @@ h2 { margin-bottom: 30px; color: var(--text-primary); font-weight: 600; }
 .reset-btn:hover { color: var(--fuchsia); border-color: var(--fuchsia); background: var(--accent-weak); }
 
 .completed-counter {
-  text-align: center; color: var(--success); margin-top: 10px; font-weight: 600;
-  font-size: 13px; background: var(--success-weak); border-radius: var(--radius-sm);
+  text-align: center; color: var(--fuchsia); margin-top: 10px; font-weight: 600;
+  font-size: 13px; background: var(--accent-weak); border-radius: var(--radius-sm);
   padding: 8px 0;
 }
-.completed-counter.completed { background: var(--success-weak); font-size: 14px; }
+.completed-counter.completed { background: var(--accent-weak); font-size: 14px; }
 
 /* ====== ГАНТ ====== */
 .gantt-wrapper { overflow-x: auto; overflow-y: hidden; padding-bottom: 30px; margin-bottom: -16px; position: relative; }
